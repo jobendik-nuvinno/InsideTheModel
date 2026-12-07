@@ -593,7 +593,7 @@ function datasets() {
         field("seed", "Split seed", 42) +
         '</div><h3>Compose a conversation</h3><div id="draft-turns">' +
         turnFields() +
-        '</div><div class="actions"><button type="button" data-new-turn="1">Add another turn</button><button type="button" data-append-example="1">Append example to dataset</button></div><label class="field">Import JSONL file<input id="file" type="file" accept=".jsonl,.txt"></label><label class="field">Examples · one JSON object per line<textarea name="rows" rows="9" required placeholder=\'{"instruction":"Your question","response":"Your answer"}\'></textarea></label><p class="help">Use instruction and response fields, or a messages array with alternating user and assistant turns. Supply at least three distinct conversations. New versions receive deterministic disjoint splits.</p><button class="primary">Save dataset version</button></form>',
+        '</div><div class="actions"><button type="button" data-new-turn="1">Add another turn</button><button type="button" data-append-example="1">Append example to dataset</button></div><label class="field">Import JSONL file<input id="file" type="file" accept=".jsonl,.txt"></label><label class="field">Examples · one JSON object per line<textarea name="rows" rows="9" required placeholder=\'{"instruction":"Your question","response":"Your answer"}\'></textarea></label><p class="help">Use instruction and response fields, or a messages array with alternating user and assistant turns. Supply at least three distinct conversations. New datasets receive deterministic disjoint splits. Editing a copy preserves split labels. Appended conversations join the training split of a labeled dataset; edit their JSONL split to assign them elsewhere.</p><button class="primary">Save dataset version</button></form>',
     )
   );
 }
@@ -973,7 +973,15 @@ main.addEventListener("click", async (e) => {
       if (messages.some((m) => !m.content))
         throw Error("Fill each user instruction and assistant response");
       let rows = $("#ds-form").elements.rows;
-      rows.value = [rows.value.trim(), JSON.stringify({ messages })]
+      const existing = rows.value
+        .trim()
+        .split(/\r?\n/)
+        .filter(Boolean)
+        .map((line) => JSON.parse(line));
+      const entry = existing.some((row) => row.split)
+        ? { messages, split: "train" }
+        : { messages };
+      rows.value = [rows.value.trim(), JSON.stringify(entry)]
         .filter(Boolean)
         .join("\n");
       $("#draft-turns").innerHTML = turnFields();
@@ -988,8 +996,11 @@ main.addEventListener("click", async (e) => {
         f.elements.name.value = d.name + " · revision";
         f.source.value = d.source;
         f.license.value = d.license;
-        f.rows.value = Object.values(d.splits)
-          .flat()
+        f.seed.value = d.seed;
+        f.rows.value = Object.entries(d.splits)
+          .flatMap(([split, entries]) =>
+            entries.map((row) => ({ ...row, split })),
+          )
           .map((x) => JSON.stringify(x))
           .join("\n");
         f.scrollIntoView({ behavior: "smooth" });

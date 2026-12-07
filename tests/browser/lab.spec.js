@@ -33,6 +33,13 @@ test("test_browser: compare real checkpoints, step logits, create a dataset and 
   await page.getByRole("button", { name: "Edit a copy" }).first().click();
   await expect(page.getByLabel("Dataset name")).toHaveValue(/revision/);
   await page.getByLabel("Dataset name").fill("Browser revision");
+  await page
+    .getByLabel("User instruction", { exact: true })
+    .fill("What is a musical octave?");
+  await page
+    .getByLabel("Assistant response", { exact: true })
+    .fill("An interval with a two-to-one frequency ratio.");
+  await page.getByRole("button", { name: "Append example to dataset" }).click();
   await page.getByRole("button", { name: "Save dataset version" }).click();
   await expect(
     page.getByRole("cell", { name: "Browser revision" }),
