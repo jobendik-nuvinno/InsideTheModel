@@ -57,3 +57,43 @@ def study(key, c, notify):
             for m in tuned.models
         ],
     )
+
+
+def sensitivity(c, notify):
+    source = store.record(c.parent)
+    original = store.record(source["result"]["records"]["baseline"])
+    measured = evaluate(c, notify)
+    if (
+        original["result"]["suite"],
+        original["result"].get("protocol"),
+        original["result"]["sandbox_image"],
+    ) != (measured["suite"], measured["protocol"], measured["sandbox_image"]):
+        raise ValueError(
+            "Benchmark, scoring protocol or code sandbox changed since the source study"
+        )
+    new = dict(
+        status="completed", kind="evaluate", config=c.model_dump(), result=measured
+    )
+    by_step = {r["step"]: r for r in source["result"]["comparisons"]}
+    differences = []
+    for model in c.models[1:]:
+        step = int(model.rsplit(".", 1)[1])
+        prior = {r["task"]: r["delta"] for r in by_step[step]["tasks"]}
+        for row in paired(new, new, "base", model)["tasks"]:
+            if row["task"] in prior:
+                differences.append(
+                    dict(
+                        step=step,
+                        task=row["task"],
+                        category=row["category"],
+                        original=prior[row["task"]],
+                        alternative=row["delta"],
+                    )
+                )
+    return dict(
+        **measured,
+        source=c.parent,
+        original_mode=source["config"]["mode"],
+        alternative_mode=c.mode,
+        sensitivity=differences,
+    )

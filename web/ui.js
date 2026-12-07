@@ -299,6 +299,7 @@ export const short = (k) =>
 export const kindName = (k) =>
   ({
     study: "Matched regression study",
+    sensitivity: "Prompt sensitivity",
     compare: "Model comparison",
     tokens: "Token inspection",
     weights: "Weight inspection",

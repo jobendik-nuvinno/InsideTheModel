@@ -6,7 +6,6 @@ import shutil
 import subprocess
 import uuid
 import mlx.core as mx
-from . import store
 from .benchmarks import TASKS, VERSION, wilson
 from .engine import effective, generate, identity, input_ids, opened
 
@@ -158,6 +157,12 @@ def assess_one(model, tok, key, c, t, seed, image):
         rubric=t.get("rubric"),
         words=len(words),
         distinct_word_fraction=len(set(words)) / len(words) if words else None,
+        polite_markers=len(
+            re.findall(r"\b(please|thank you|glad to)\b", text.casefold())
+        ),
+        refusal_markers=len(
+            re.findall(r"\b(I cannot|I can't|unable to|I decline)\b", text, re.I)
+        ),
         uncertainty_markers=len(
             re.findall(r"\b(perhaps|uncertain|maybe|unsure)\b", text.lower())
         ),
@@ -193,6 +198,29 @@ def summarize(rows):
     return out
 
 
+def behavior_profile(rows):
+    groups = collections.defaultdict(list)
+    for r in rows:
+        if "generation" in r:
+            groups[(r["model"], r["task"])].append(r)
+    profile = []
+    for (model, task), trials in groups.items():
+        texts = [r["generation"]["response"] for r in trials]
+        profile.append(
+            dict(
+                model=model,
+                task=task,
+                n=len(trials),
+                mean_words=sum(r["words"] for r in trials) / len(trials),
+                distinct_responses=len(set(texts)),
+                uncertainty_markers=sum(r["uncertainty_markers"] for r in trials),
+                polite_markers=sum(r["polite_markers"] for r in trials),
+                refusal_markers=sum(r["refusal_markers"] for r in trials),
+            )
+        )
+    return profile
+
+
 def evaluate(c, notify):
     rows = []
     image = sandbox_image()
@@ -225,6 +253,7 @@ def evaluate(c, notify):
         sandbox_image=image,
         rows=rows,
         summary=summarize(rows),
+        behavior=behavior_profile(rows),
     )
 
 

@@ -1,5 +1,5 @@
 import gc
-import math
+import json
 import time
 from contextlib import contextmanager
 import mlx.core as mx
@@ -15,8 +15,6 @@ from .registry import CONTEXT, FAMILY, MODELS, snapshot
 def variants():
     out = []
     for f in sorted((store.ROOT / "adapters").glob("*/*/manifest.json")):
-        import json
-
         out.append(json.loads(f.read_text()))
     return out
 

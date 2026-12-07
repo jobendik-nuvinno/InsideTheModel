@@ -41,13 +41,18 @@ def main():
     log = {}
     before = digest("base")
     protocol = dict(mode="benchmark", max_tokens=32)
-    baseline = job("evaluate", models=["base"], **protocol)
     ds = next(
         d for d in api("state")["datasets"] if d["name"] == "Pedagogical Assistant"
     )
-    train = job("sft", models=["base"], dataset=ds["id"], steps=4, every=2)
+    study = job(
+        "study", models=["base"], dataset=ds["id"], steps=4, every=2, **protocol
+    )
+    baseline, train, after = [
+        api("runs/" + study["result"]["records"][k])
+        for k in ["baseline", "training", "checkpoints"]
+    ]
     final = train["result"]["final"]
-    after = job("evaluate", models=train["result"]["checkpoints"], **protocol)
+    probe = job("sensitivity", parent=study["id"], mode="few-shot")
     paired = api(f"paired?left={baseline['id']}&right={after['id']}&a=base&b={final}")
     assert before == digest("base") and train["result"]["distance"] > 0
     snapshot("instruct")  # A missing download produces an actionable setup error.
@@ -84,6 +89,8 @@ def main():
     assert pre["result"]["delta_norm"] > 0 and tuned["result"]["delta_norm"] > 0
     assert digest("instruct") == instruct_hash
     for name, run in [
+        ("study", study),
+        ("sensitivity", probe),
         ("baseline", baseline),
         ("sft", train),
         ("after", after),
@@ -104,6 +111,7 @@ def main():
         sft=train["result"],
         training_events=[e for e in train["events"] if "step" in e],
         paired=paired,
+        sensitivity=probe["result"]["sensitivity"],
         comparison=compare["result"]["rows"],
         suite=baseline["result"]["suite"],
         baseline=baseline["result"]["summary"],

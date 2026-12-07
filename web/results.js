@@ -282,6 +282,13 @@ function tokens(r) {
           (row.selected
             ? detail("Selected token probability", row.selected)
             : "") +
+          (row.selected && r.result.rows[0].selected
+            ? '<p class="help">Selected ID ' +
+              row.selected.id +
+              " · Δ probability relative to first condition " +
+              num(row.selected.p - r.result.rows[0].selected.p, 8) +
+              "</p>"
+            : "") +
           detail("Input tokens and IDs", row.inputs) +
           detail(row.template, row.prompt) +
           "</article>",
@@ -391,7 +398,34 @@ function evaluation(r) {
           : "—",
       ]),
     ) +
-    '<p class="reportnote">Intervals describe item-level binomial uncertainty for a single trial per item. Repeated seeds share test items. Interpret small counts and this convenience sample cautiously.</p><h3>Trial evidence</h3>' +
+    '<p class="reportnote">Intervals describe item-level binomial uncertainty for a single trial per item. Repeated seeds share test items. Interpret small counts and this convenience sample cautiously.</p>' +
+    (r.result.behavior
+      ? '<details><summary>Behavior and diversity across generations</summary><p class="help">Literal English phrase counts and exact distinct response strings. A single seed cannot estimate response diversity. Inspect the responses for context.</p>' +
+        table(
+          [
+            "Checkpoint",
+            "Task",
+            "Trials",
+            "Mean words",
+            "Distinct responses",
+            "Uncertainty markers",
+            "Polite markers",
+            "Refusal markers",
+          ],
+          r.result.behavior.map((x) => [
+            esc(short(x.model)),
+            esc(x.task),
+            x.n,
+            num(x.mean_words, 2),
+            x.distinct_responses,
+            x.uncertainty_markers,
+            x.polite_markers,
+            x.refusal_markers,
+          ]),
+        ) +
+        "</details>"
+      : "") +
+    "<h3>Trial evidence</h3>" +
     rows
       .map(
         (x, i) =>

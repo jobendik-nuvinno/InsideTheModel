@@ -4,7 +4,6 @@ import subprocess
 import re
 import io
 import json
-import os
 import platform
 import uuid
 from contextlib import asynccontextmanager
@@ -12,13 +11,13 @@ from pathlib import Path
 from typing import Literal
 from urllib.parse import urlparse
 import psutil
-from fastapi import FastAPI, Request, HTTPException
+from fastapi import FastAPI, Request
 from fastapi.responses import JSONResponse, Response
 from fastapi.staticfiles import StaticFiles
 from starlette.middleware.trustedhost import TrustedHostMiddleware
 from pydantic import BaseModel, Field
 from . import store
-from .benchmarks import TASKS, VERSION
+from .benchmarks import VERSION
 from .config import Settings
 from .datasets import dataset, seed_examples
 from .jobs import Queue
@@ -150,12 +149,39 @@ def state():
 @app.post("/api/jobs/{kind}", status_code=202)
 def submit(
     kind: Literal[
-        "compare", "tokens", "weights", "evaluate", "sft", "dpo", "mini", "study"
+        "compare",
+        "tokens",
+        "weights",
+        "evaluate",
+        "sft",
+        "dpo",
+        "mini",
+        "study",
+        "sensitivity",
     ],
     c: Settings,
 ):
     from .engine import identity
 
+    if kind == "sensitivity":
+        source = store.record(c.parent)
+        if source["kind"] != "study" or source["status"] != "completed":
+            raise ValueError("Select a completed matched study")
+        if source["config"]["mode"] == c.mode:
+            raise ValueError("Select an alternative prompt protocol")
+        fit = store.record(source["result"]["records"]["training"])
+        c = Settings(
+            **{
+                **source["config"],
+                "parent": c.parent,
+                "mode": c.mode,
+                "models": ["base", *fit["result"]["checkpoints"]],
+            }
+        )
+    if kind == "study" and (c.steps + c.every - 1) // c.every > 15:
+        raise ValueError(
+            "Choose a checkpoint interval yielding at most 15 checkpoints in a matched study"
+        )
     if kind != "mini":
         for k in c.models:
             identity(k)
@@ -166,7 +192,7 @@ def submit(
             raise ValueError("Choose at least three distinct preference pairs")
         for k in c.preferences:
             store.item("preferences", k)
-    if kind not in ["evaluate", "study"] and c.mode == "benchmark":
+    if kind not in ["evaluate", "study", "sensitivity"] and c.mode == "benchmark":
         raise ValueError("Benchmark mode runs through Evaluations")
     return {"id": app.state.queue.submit(kind, c.model_dump())}
 
@@ -312,7 +338,12 @@ def export(key: str, fmt: Literal["json", "csv", "md"]):
         return download(key, fmt, json.dumps(r, indent=2), "application/json")
     result = r["result"] or {}
     if fmt == "csv":
-        rows = result.get("rows") or r["events"] or [dict(status=r["status"])]
+        rows = (
+            result.get("rows")
+            or result.get("trajectory")
+            or r["events"]
+            or [dict(status=r["status"])]
+        )
         buf = io.StringIO()
         writer = csv.DictWriter(
             buf, fieldnames=sorted(set().union(*(x.keys() for x in rows)))

@@ -30,6 +30,10 @@ def run(key):
         from .study import study
 
         return study(key, c, notify)
+    if kind == "sensitivity":
+        from .study import sensitivity
+
+        return sensitivity(c, notify)
     if kind == "evaluate":
         return evaluate(c, notify)
     if kind in ["sft", "dpo"]:

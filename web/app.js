@@ -158,7 +158,11 @@ async function dashboard(seq) {
   const models = state.models.filter(
     (m) => !["base", "instruct"].includes(m.id),
   );
-  const latest = models.sort((a, b) => b.step - a.step)[0];
+  const latest = models.sort(
+    (a, b) =>
+      h.findIndex((r) => r.id === a.run) - h.findIndex((r) => r.id === b.run) ||
+      b.step - a.step,
+  )[0];
   const cards = [state.models[0], state.models[1], latest]
     .map(
       (m, i) =>
@@ -214,7 +218,11 @@ async function dashboard(seq) {
       "Training signal",
       chart +
         (tr
-          ? '<p class="chart-note">Assistant-token cross-entropy · ' +
+          ? '<p class="chart-note">' +
+            (tr.kind === "dpo"
+              ? "Preference loss"
+              : "Assistant-token cross-entropy") +
+            " · " +
             esc(short(tr.result?.final || "base")) +
             " · " +
             esc(date(tr.created)) +
@@ -825,6 +833,40 @@ function recordView(r) {
         detail("Linked experiment IDs", data.records),
     );
   }
+  if (r.kind === "study" && r.result) {
+    html += panel(
+      "Prompt sensitivity",
+      '<form id="sensitivity-form">' +
+        select(
+          "mode",
+          "Alternate prompting protocol",
+          [["benchmark", "Standardized benchmark"], ...modeValues].filter(
+            ([id]) => id !== r.config.mode,
+          ),
+        ) +
+        '<p class="help">Repeat the same scored items on these saved weights. Compare the base-to-adapter change under each protocol.</p><button>Re-evaluate saved checkpoints</button></form>',
+    );
+  }
+  if (r.kind === "sensitivity" && r.result)
+    html += panel(
+      "Sensitivity by task",
+      table(
+        [
+          "Step",
+          "Capability",
+          "Task",
+          "Change · " + r.result.original_mode,
+          "Change · " + r.result.alternative_mode,
+        ],
+        r.result.sensitivity.map((x) => [
+          x.step,
+          esc(x.category),
+          esc(x.task),
+          num(x.original),
+          num(x.alternative),
+        ]),
+      ),
+    );
   if (
     r.kind === "evaluate" &&
     state.reviews.filter((x) => x.run === r.id).length
@@ -854,6 +896,8 @@ main.addEventListener("submit", async (e) => {
   try {
     if (f.id === "job-form" || f.id === "study-form")
       await start(f.id === "study-form" ? "study" : page, values(f));
+    if (f.id === "sensitivity-form")
+      await start("sensitivity", { parent: active.id, mode: values(f).mode });
     if (f.id === "ds-form") {
       let c = values(f);
       c.rows = c.rows
