@@ -1,0 +1,1391 @@
+{
+  "runs": {
+    "study": "c7f83679a6404b68a7d788e62f918401",
+    "sensitivity": "22fca0198687406388f6b0ad8453b6d6",
+    "baseline": "faaf8ac8a47a4d65b7763bff3531fc17",
+    "sft": "10aa37443cd948c8aebc362c01d36edc",
+    "after": "6d384c27b61e4970b5d1c97e37f674e0",
+    "compare": "6271ecbe36de44999d4e014abecc3792",
+    "tokens": "6deb3398dca64af585833d55c416cc11",
+    "weights": "bd63c8a9ca5b40d598929e8e4d470784",
+    "instruct": "24b791527323480d83463d8fb1cb1acd",
+    "mini": "07d8d1c6c937415e94c751cf8b93947a",
+    "pretrain": "2e16905bc27f4fc78b697bf44ea019b5",
+    "mini_sft": "38150053adc04493bcdffc7e4a2858ab"
+  },
+  "environment": {
+    "engine_sha256": "86fcd3ef9885dbeb3975c5c55c7b22aa8fc37319205ebfa32f51c6b2cec13d96",
+    "python": "3.12.15",
+    "platform": "macOS-27.2.1-arm64-arm-64bit",
+    "machine": "arm64",
+    "packages": {
+      "mlx": "0.32.5",
+      "mlx-lm": "0.32.2",
+      "transformers": "5.26.0",
+      "tokenizers": "0.23.3",
+      "numpy": "2.5.5",
+      "fastapi": "0.165.2"
+    }
+  },
+  "base_sha256": "1193528982f4ac0c0b707ce36fd7dc03a0ef6f3e1a432deb886dce2e90c300c0",
+  "instruct_sha256": "f55217be716b6a997b97b9d8d7eb6fad02e00858f5010ec24f64603c3a98a0e8",
+  "sft": {
+    "checkpoints": [
+      "10aa37443cd948c8aebc362c01d36edc.2",
+      "10aa37443cd948c8aebc362c01d36edc.4"
+    ],
+    "final": "10aa37443cd948c8aebc362c01d36edc.4",
+    "parent": {
+      "id": "base",
+      "family": "SmolLM2 1.7B",
+      "repo": "HuggingFaceTB/SmolLM2-1.7B",
+      "revision": "effd688a12921b4cc83e3312b6feb579f70f9c71",
+      "stage": "base"
+    },
+    "method": "sft",
+    "trainable": 65536,
+    "frozen_base": true,
+    "heldout_test_loss": 2.891173243522644,
+    "test_examples": 2,
+    "validation_examples": 2,
+    "training_examples": 8,
+    "distance": 0.46971395611763,
+    "adapter_config": {
+      "num_layers": 2,
+      "fine_tune_type": "lora",
+      "lora_parameters": {
+        "rank": 4,
+        "scale": 4.0,
+        "dropout": 0.0,
+        "keys": [
+          "self_attn.q_proj",
+          "self_attn.v_proj"
+        ]
+      }
+    }
+  },
+  "training_events": [
+    {
+      "time": "2026-12-07T14:00:13.481502+00:00",
+      "step": 0,
+      "total": 4,
+      "validation_loss": 2.7401553954718247,
+      "trainable": 65536,
+      "frozen_base": true,
+      "estimated_bytes": 6811549696
+    },
+    {
+      "time": "2026-12-07T14:00:13.534888+00:00",
+      "step": 1,
+      "total": 4,
+      "loss": 1.6193996667861938,
+      "lr": 0.0002,
+      "tokens": 38,
+      "elapsed": 0.04837591599789448,
+      "grad_norm": 0.07165539264678955,
+      "update_norm": 0.11337751150131226,
+      "distance": 0.11337751150131226,
+      "trainable": 65536,
+      "mlx_active_bytes": 3424325668,
+      "mlx_peak_bytes": 3492614424,
+      "rss_bytes": 3615227904,
+      "tokens_per_second": 785.5148417583229
+    },
+    {
+      "time": "2026-12-07T14:00:13.612827+00:00",
+      "step": 2,
+      "total": 4,
+      "loss": 3.151456832885742,
+      "lr": 0.0002,
+      "tokens": 72,
+      "elapsed": 0.08469554100156529,
+      "grad_norm": 0.10462965816259384,
+      "update_norm": 0.15704423189163208,
+      "distance": 0.227926567196846,
+      "trainable": 65536,
+      "mlx_active_bytes": 3424854248,
+      "mlx_peak_bytes": 3492614424,
+      "rss_bytes": 3615309824,
+      "tokens_per_second": 850.1037852591242,
+      "validation_loss": 2.749847299647781,
+      "parameter_sample": {
+        "name": "model.layers.22.self_attn.q_proj.lora_b",
+        "index": [
+          0,
+          0
+        ],
+        "value": 0.0001717623381409794,
+        "initial": 0.0,
+        "histogram": [
+          1200,
+          668,
+          394,
+          272,
+          215,
+          169,
+          157,
+          149,
+          130,
+          155,
+          181,
+          245,
+          277,
+          218,
+          182,
+          173,
+          153,
+          168,
+          190,
+          227,
+          256,
+          485,
+          687,
+          1241
+        ],
+        "edges": [
+          -0.001483154366724193,
+          -0.0013595600612461567,
+          -0.0012359657557681203,
+          -0.0011123714502900839,
+          -0.0009887771448120475,
+          -0.0008651828393340111,
+          -0.0007415885338559747,
+          -0.0006179942283779383,
+          -0.0004943999228999019,
+          -0.00037080561742186546,
+          -0.00024721131194382906,
+          -0.00012361700646579266,
+          -2.270098775625229e-08,
+          0.00012357160449028015,
+          0.00024716590996831656,
+          0.00037076021544635296,
+          0.0004943545209243894,
+          0.0006179489428177476,
+          0.0007415431318804622,
+          0.0008651373209431767,
+          0.000988731742836535,
+          0.0011123261647298932,
+          0.0012359203537926078,
+          0.0013595145428553224,
+          0.0014831090811640024
+        ]
+      },
+      "checkpoint": "10aa37443cd948c8aebc362c01d36edc.2"
+    },
+    {
+      "time": "2026-12-07T14:00:13.644276+00:00",
+      "step": 3,
+      "total": 4,
+      "loss": 2.454984664916992,
+      "lr": 0.0002,
+      "tokens": 109,
+      "elapsed": 0.15964425000129268,
+      "grad_norm": 0.09708523005247116,
+      "update_norm": 0.15768612921237946,
+      "distance": 0.34969162940979004,
+      "trainable": 65536,
+      "mlx_active_bytes": 3424854248,
+      "mlx_peak_bytes": 3492614424,
+      "rss_bytes": 3616489472,
+      "tokens_per_second": 682.7680921744278
+    },
+    {
+      "time": "2026-12-07T14:00:13.717804+00:00",
+      "step": 4,
+      "total": 4,
+      "loss": 2.5633153915405273,
+      "lr": 0.0002,
+      "tokens": 146,
+      "elapsed": 0.1919438330005505,
+      "grad_norm": 0.13944190740585327,
+      "update_norm": 0.15900184214115143,
+      "distance": 0.46971395611763,
+      "trainable": 65536,
+      "mlx_active_bytes": 3424854248,
+      "mlx_peak_bytes": 3492614424,
+      "rss_bytes": 3616489472,
+      "tokens_per_second": 760.6391813566694,
+      "validation_loss": 2.733067067164295,
+      "parameter_sample": {
+        "name": "model.layers.22.self_attn.q_proj.lora_b",
+        "index": [
+          0,
+          0
+        ],
+        "value": 0.00016674905782565475,
+        "initial": 0.0,
+        "histogram": [
+          177,
+          340,
+          346,
+          364,
+          374,
+          361,
+          326,
+          337,
+          365,
+          334,
+          353,
+          342,
+          357,
+          384,
+          311,
+          358,
+          331,
+          377,
+          378,
+          392,
+          402,
+          391,
+          319,
+          173
+        ],
+        "edges": [
+          -0.003561809193342924,
+          -0.0032649666536599398,
+          -0.002968124346807599,
+          -0.0026712818071246147,
+          -0.002374439500272274,
+          -0.0020775969605892897,
+          -0.0017807544209063053,
+          -0.0014839121140539646,
+          -0.0011870695743709803,
+          -0.0008902270346879959,
+          -0.0005933847278356552,
+          -0.00029654218815267086,
+          3.003515303134918e-07,
+          0.0002971426583826542,
+          0.0005939849652349949,
+          0.0008908277377486229,
+          0.0011876700446009636,
+          0.0014845123514533043,
+          0.0017813551239669323,
+          0.002078197430819273,
+          0.0023750397376716137,
+          0.0026718825101852417,
+          0.0029687248170375824,
+          0.003265567123889923,
+          0.0035624101292341948
+        ]
+      },
+      "checkpoint": "10aa37443cd948c8aebc362c01d36edc.4"
+    }
+  ],
+  "paired": {
+    "tasks": [
+      {
+        "category": "Instruction",
+        "task": "i1",
+        "before": 0.0,
+        "after": 0.0,
+        "delta": 0.0,
+        "n_seeds": 1
+      },
+      {
+        "category": "Knowledge",
+        "task": "k1",
+        "before": 1.0,
+        "after": 1.0,
+        "delta": 0.0,
+        "n_seeds": 1
+      },
+      {
+        "category": "Knowledge",
+        "task": "k2",
+        "before": 1.0,
+        "after": 1.0,
+        "delta": 0.0,
+        "n_seeds": 1
+      },
+      {
+        "category": "Knowledge",
+        "task": "k3",
+        "before": 1.0,
+        "after": 1.0,
+        "delta": 0.0,
+        "n_seeds": 1
+      },
+      {
+        "category": "Logic",
+        "task": "l1",
+        "before": 0.0,
+        "after": 0.0,
+        "delta": 0.0,
+        "n_seeds": 1
+      },
+      {
+        "category": "Logic",
+        "task": "l2",
+        "before": 0.0,
+        "after": 0.0,
+        "delta": 0.0,
+        "n_seeds": 1
+      },
+      {
+        "category": "Logic",
+        "task": "l3",
+        "before": 1.0,
+        "after": 1.0,
+        "delta": 0.0,
+        "n_seeds": 1
+      },
+      {
+        "category": "Logic",
+        "task": "l4",
+        "before": 0.0,
+        "after": 0.0,
+        "delta": 0.0,
+        "n_seeds": 1
+      },
+      {
+        "category": "Mathematics",
+        "task": "m1",
+        "before": 1.0,
+        "after": 1.0,
+        "delta": 0.0,
+        "n_seeds": 1
+      },
+      {
+        "category": "Mathematics",
+        "task": "m2",
+        "before": 1.0,
+        "after": 1.0,
+        "delta": 0.0,
+        "n_seeds": 1
+      },
+      {
+        "category": "Mathematics",
+        "task": "m3",
+        "before": 1.0,
+        "after": 1.0,
+        "delta": 0.0,
+        "n_seeds": 1
+      },
+      {
+        "category": "Mathematics",
+        "task": "m4",
+        "before": 0.0,
+        "after": 0.0,
+        "delta": 0.0,
+        "n_seeds": 1
+      },
+      {
+        "category": "Mathematics",
+        "task": "m5",
+        "before": 0.0,
+        "after": 0.0,
+        "delta": 0.0,
+        "n_seeds": 1
+      },
+      {
+        "category": "Programming",
+        "task": "p1",
+        "before": 1.0,
+        "after": 1.0,
+        "delta": 0.0,
+        "n_seeds": 1
+      },
+      {
+        "category": "Programming",
+        "task": "p2",
+        "before": 1.0,
+        "after": 1.0,
+        "delta": 0.0,
+        "n_seeds": 1
+      },
+      {
+        "category": "Programming",
+        "task": "p3",
+        "before": 0.0,
+        "after": 0.0,
+        "delta": 0.0,
+        "n_seeds": 1
+      }
+    ],
+    "improved": 0,
+    "regressed": 0,
+    "tied": 16,
+    "sign_test_p": 1,
+    "interpretation": "Exact paired sign test across non-tied tasks, assuming independent task directions. This small authored suite is a diagnostic convenience sample."
+  },
+  "sensitivity": [
+    {
+      "step": 2,
+      "task": "i1",
+      "category": "Instruction",
+      "original": 0.0,
+      "alternative": 0.0
+    },
+    {
+      "step": 2,
+      "task": "k1",
+      "category": "Knowledge",
+      "original": 0.0,
+      "alternative": 0.0
+    },
+    {
+      "step": 2,
+      "task": "k2",
+      "category": "Knowledge",
+      "original": 0.0,
+      "alternative": 0.0
+    },
+    {
+      "step": 2,
+      "task": "k3",
+      "category": "Knowledge",
+      "original": 0.0,
+      "alternative": 0.0
+    },
+    {
+      "step": 2,
+      "task": "l1",
+      "category": "Logic",
+      "original": 0.0,
+      "alternative": -1.0
+    },
+    {
+      "step": 2,
+      "task": "l2",
+      "category": "Logic",
+      "original": 0.0,
+      "alternative": 0.0
+    },
+    {
+      "step": 2,
+      "task": "l3",
+      "category": "Logic",
+      "original": 0.0,
+      "alternative": 0.0
+    },
+    {
+      "step": 2,
+      "task": "l4",
+      "category": "Logic",
+      "original": 0.0,
+      "alternative": 0.0
+    },
+    {
+      "step": 2,
+      "task": "m1",
+      "category": "Mathematics",
+      "original": 0.0,
+      "alternative": 0.0
+    },
+    {
+      "step": 2,
+      "task": "m2",
+      "category": "Mathematics",
+      "original": 0.0,
+      "alternative": 0.0
+    },
+    {
+      "step": 2,
+      "task": "m3",
+      "category": "Mathematics",
+      "original": 0.0,
+      "alternative": 0.0
+    },
+    {
+      "step": 2,
+      "task": "m4",
+      "category": "Mathematics",
+      "original": 0.0,
+      "alternative": 0.0
+    },
+    {
+      "step": 2,
+      "task": "m5",
+      "category": "Mathematics",
+      "original": 0.0,
+      "alternative": 0.0
+    },
+    {
+      "step": 2,
+      "task": "p1",
+      "category": "Programming",
+      "original": 0.0,
+      "alternative": 0.0
+    },
+    {
+      "step": 2,
+      "task": "p2",
+      "category": "Programming",
+      "original": 0.0,
+      "alternative": 0.0
+    },
+    {
+      "step": 2,
+      "task": "p3",
+      "category": "Programming",
+      "original": 0.0,
+      "alternative": 0.0
+    },
+    {
+      "step": 4,
+      "task": "i1",
+      "category": "Instruction",
+      "original": 0.0,
+      "alternative": 0.0
+    },
+    {
+      "step": 4,
+      "task": "k1",
+      "category": "Knowledge",
+      "original": 0.0,
+      "alternative": 0.0
+    },
+    {
+      "step": 4,
+      "task": "k2",
+      "category": "Knowledge",
+      "original": 0.0,
+      "alternative": 0.0
+    },
+    {
+      "step": 4,
+      "task": "k3",
+      "category": "Knowledge",
+      "original": 0.0,
+      "alternative": 0.0
+    },
+    {
+      "step": 4,
+      "task": "l1",
+      "category": "Logic",
+      "original": 0.0,
+      "alternative": -1.0
+    },
+    {
+      "step": 4,
+      "task": "l2",
+      "category": "Logic",
+      "original": 0.0,
+      "alternative": 0.0
+    },
+    {
+      "step": 4,
+      "task": "l3",
+      "category": "Logic",
+      "original": 0.0,
+      "alternative": 0.0
+    },
+    {
+      "step": 4,
+      "task": "l4",
+      "category": "Logic",
+      "original": 0.0,
+      "alternative": 0.0
+    },
+    {
+      "step": 4,
+      "task": "m1",
+      "category": "Mathematics",
+      "original": 0.0,
+      "alternative": 0.0
+    },
+    {
+      "step": 4,
+      "task": "m2",
+      "category": "Mathematics",
+      "original": 0.0,
+      "alternative": 0.0
+    },
+    {
+      "step": 4,
+      "task": "m3",
+      "category": "Mathematics",
+      "original": 0.0,
+      "alternative": 0.0
+    },
+    {
+      "step": 4,
+      "task": "m4",
+      "category": "Mathematics",
+      "original": 0.0,
+      "alternative": 0.0
+    },
+    {
+      "step": 4,
+      "task": "m5",
+      "category": "Mathematics",
+      "original": 0.0,
+      "alternative": 0.0
+    },
+    {
+      "step": 4,
+      "task": "p1",
+      "category": "Programming",
+      "original": 0.0,
+      "alternative": 0.0
+    },
+    {
+      "step": 4,
+      "task": "p2",
+      "category": "Programming",
+      "original": 0.0,
+      "alternative": 0.0
+    },
+    {
+      "step": 4,
+      "task": "p3",
+      "category": "Programming",
+      "original": 0.0,
+      "alternative": 0.0
+    }
+  ],
+  "comparison": [
+    {
+      "model": "base",
+      "identity": {
+        "id": "base",
+        "family": "SmolLM2 1.7B",
+        "repo": "HuggingFaceTB/SmolLM2-1.7B",
+        "revision": "effd688a12921b4cc83e3312b6feb579f70f9c71",
+        "stage": "base"
+      },
+      "prompt": "Explain why a shadow changes length during the day.",
+      "prompt_ids": [
+        36971,
+        1701,
+        253,
+        13155,
+        1971,
+        3519,
+        981,
+        260,
+        1194,
+        30
+      ],
+      "template": "raw continuation",
+      "response": "\n\n### 1.1.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.2.",
+      "seconds": 1.1185022089994163,
+      "output_tokens": 48,
+      "output_ids": [
+        198,
+        198,
+        3757,
+        216,
+        33,
+        30,
+        33,
+        30,
+        34,
+        30,
+        34,
+        30,
+        34,
+        30,
+        34,
+        30,
+        34,
+        30,
+        34,
+        30,
+        34,
+        30,
+        34,
+        30,
+        34,
+        30,
+        34,
+        30,
+        34,
+        30,
+        34,
+        30,
+        34,
+        30,
+        34,
+        30,
+        34,
+        30,
+        34,
+        30,
+        34,
+        30,
+        34,
+        30,
+        34,
+        30,
+        34,
+        30
+      ],
+      "tokens_per_second": 42.91453303694374,
+      "context_used": 58,
+      "context_limit": 8192,
+      "finish": "length",
+      "seed": 42,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 48,
+      "stops": []
+    },
+    {
+      "model": "instruct",
+      "identity": {
+        "id": "instruct",
+        "family": "SmolLM2 1.7B",
+        "repo": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+        "revision": "31b70e2e869a7173562077fd711b654946d38674",
+        "stage": "instruct"
+      },
+      "prompt": "<|im_start|>system\nYou are a helpful AI assistant named SmolLM, trained by Hugging Face<|im_end|>\n<|im_start|>user\nExplain why a shadow changes length during the day.<|im_end|>\n<|im_start|>assistant\n",
+      "prompt_ids": [
+        1,
+        9690,
+        198,
+        2683,
+        359,
+        253,
+        5356,
+        5646,
+        11173,
+        3365,
+        3511,
+        308,
+        34519,
+        28,
+        7018,
+        411,
+        407,
+        19712,
+        8182,
+        2,
+        198,
+        1,
+        4093,
+        198,
+        36971,
+        1701,
+        253,
+        13155,
+        1971,
+        3519,
+        981,
+        260,
+        1194,
+        30,
+        2,
+        198,
+        1,
+        520,
+        9531,
+        198
+      ],
+      "template": "upstream chat template",
+      "response": "A shadow changes length during the day due to the Earth's rotation and the position of the sun. The Earth rotates on its axis once every 24 hours, which means that different parts of the Earth are facing the sun at different times",
+      "seconds": 0.7378273330032243,
+      "output_tokens": 48,
+      "output_ids": [
+        49,
+        13155,
+        1971,
+        3519,
+        981,
+        260,
+        1194,
+        1568,
+        288,
+        260,
+        2591,
+        506,
+        10792,
+        284,
+        260,
+        2548,
+        282,
+        260,
+        2388,
+        30,
+        378,
+        2591,
+        35290,
+        335,
+        624,
+        6867,
+        2268,
+        897,
+        216,
+        34,
+        36,
+        2737,
+        28,
+        527,
+        1530,
+        338,
+        896,
+        2391,
+        282,
+        260,
+        2591,
+        359,
+        6371,
+        260,
+        2388,
+        418,
+        896,
+        1711
+      ],
+      "tokens_per_second": 65.0558712763088,
+      "context_used": 88,
+      "context_limit": 8192,
+      "finish": "length",
+      "seed": 42,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 48,
+      "stops": []
+    },
+    {
+      "model": "10aa37443cd948c8aebc362c01d36edc.4",
+      "identity": {
+        "id": "10aa37443cd948c8aebc362c01d36edc.4",
+        "family": "SmolLM2 1.7B",
+        "repo": "HuggingFaceTB/SmolLM2-1.7B",
+        "revision": "effd688a12921b4cc83e3312b6feb579f70f9c71",
+        "stage": "sft",
+        "parent": "base",
+        "step": 4,
+        "run": "10aa37443cd948c8aebc362c01d36edc",
+        "artifact": "adapters/10aa37443cd948c8aebc362c01d36edc/000004",
+        "dataset": "5560f2bf215e74670463",
+        "adapter_config": {
+          "num_layers": 2,
+          "fine_tune_type": "lora",
+          "lora_parameters": {
+            "rank": 4,
+            "scale": 4.0,
+            "dropout": 0.0,
+            "keys": [
+              "self_attn.q_proj",
+              "self_attn.v_proj"
+            ]
+          }
+        }
+      },
+      "prompt": "User: Explain why a shadow changes length during the day.\nAssistant:",
+      "prompt_ids": [
+        11126,
+        42,
+        16374,
+        1701,
+        253,
+        13155,
+        1971,
+        3519,
+        981,
+        260,
+        1194,
+        30,
+        198,
+        9519,
+        9531,
+        42
+      ],
+      "template": "local SFT dialogue v1",
+      "response": "Explain why a shadow changes length during the day.\nStudent: Explain why a shadow changes length during the day.\nAssistant: Explain why a shadow changes length during the day.\nStudent: Explain why a shadow changes length during the",
+      "seconds": 0.7547992499967222,
+      "output_tokens": 48,
+      "output_ids": [
+        16374,
+        1701,
+        253,
+        13155,
+        1971,
+        3519,
+        981,
+        260,
+        1194,
+        30,
+        198,
+        28329,
+        42,
+        16374,
+        1701,
+        253,
+        13155,
+        1971,
+        3519,
+        981,
+        260,
+        1194,
+        30,
+        198,
+        9519,
+        9531,
+        42,
+        16374,
+        1701,
+        253,
+        13155,
+        1971,
+        3519,
+        981,
+        260,
+        1194,
+        30,
+        198,
+        28329,
+        42,
+        16374,
+        1701,
+        253,
+        13155,
+        1971,
+        3519,
+        981,
+        260
+      ],
+      "tokens_per_second": 63.59306795841205,
+      "context_used": 64,
+      "context_limit": 8192,
+      "finish": "length",
+      "seed": 42,
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "max_tokens": 48,
+      "stops": []
+    }
+  ],
+  "suite": "3295a7ead555e271d7a87f1fa823889917d61882b2048c64e42da7352adf15ff",
+  "baseline": [
+    {
+      "model": "base",
+      "category": "Mathematics",
+      "n_tasks": 5,
+      "n_scored": 5,
+      "trials": 5,
+      "correct_trials": 3,
+      "scored_trials": 5,
+      "mean": 0.6,
+      "interval": [
+        0.23072428127601946,
+        0.8823792257673482
+      ]
+    },
+    {
+      "model": "base",
+      "category": "Logic",
+      "n_tasks": 4,
+      "n_scored": 4,
+      "trials": 4,
+      "correct_trials": 1,
+      "scored_trials": 4,
+      "mean": 0.25,
+      "interval": [
+        0.04558726080970238,
+        0.6993581574175893
+      ]
+    },
+    {
+      "model": "base",
+      "category": "Knowledge",
+      "n_tasks": 3,
+      "n_scored": 3,
+      "trials": 3,
+      "correct_trials": 3,
+      "scored_trials": 3,
+      "mean": 1.0,
+      "interval": [
+        0.4385029682449681,
+        1
+      ]
+    },
+    {
+      "model": "base",
+      "category": "Programming",
+      "n_tasks": 3,
+      "n_scored": 3,
+      "trials": 3,
+      "correct_trials": 2,
+      "scored_trials": 3,
+      "mean": 0.6666666666666666,
+      "interval": [
+        0.20765960080205476,
+        0.9385080552796012
+      ]
+    },
+    {
+      "model": "base",
+      "category": "Instruction",
+      "n_tasks": 1,
+      "n_scored": 1,
+      "trials": 1,
+      "correct_trials": 0,
+      "scored_trials": 1,
+      "mean": 0.0,
+      "interval": [
+        0,
+        0.7934506856227534
+      ]
+    },
+    {
+      "model": "base",
+      "category": "Teaching",
+      "n_tasks": 3,
+      "n_scored": 0,
+      "trials": 3,
+      "correct_trials": 0,
+      "scored_trials": 0,
+      "mean": null,
+      "interval": null
+    },
+    {
+      "model": "base",
+      "category": "Creativity",
+      "n_tasks": 2,
+      "n_scored": 0,
+      "trials": 2,
+      "correct_trials": 0,
+      "scored_trials": 0,
+      "mean": null,
+      "interval": null
+    },
+    {
+      "model": "base",
+      "category": "Behavior",
+      "n_tasks": 2,
+      "n_scored": 0,
+      "trials": 2,
+      "correct_trials": 0,
+      "scored_trials": 0,
+      "mean": null,
+      "interval": null
+    }
+  ],
+  "after": [
+    {
+      "model": "10aa37443cd948c8aebc362c01d36edc.2",
+      "category": "Mathematics",
+      "n_tasks": 5,
+      "n_scored": 5,
+      "trials": 5,
+      "correct_trials": 3,
+      "scored_trials": 5,
+      "mean": 0.6,
+      "interval": [
+        0.23072428127601946,
+        0.8823792257673482
+      ]
+    },
+    {
+      "model": "10aa37443cd948c8aebc362c01d36edc.2",
+      "category": "Logic",
+      "n_tasks": 4,
+      "n_scored": 4,
+      "trials": 4,
+      "correct_trials": 1,
+      "scored_trials": 4,
+      "mean": 0.25,
+      "interval": [
+        0.04558726080970238,
+        0.6993581574175893
+      ]
+    },
+    {
+      "model": "10aa37443cd948c8aebc362c01d36edc.2",
+      "category": "Knowledge",
+      "n_tasks": 3,
+      "n_scored": 3,
+      "trials": 3,
+      "correct_trials": 3,
+      "scored_trials": 3,
+      "mean": 1.0,
+      "interval": [
+        0.4385029682449681,
+        1
+      ]
+    },
+    {
+      "model": "10aa37443cd948c8aebc362c01d36edc.2",
+      "category": "Programming",
+      "n_tasks": 3,
+      "n_scored": 3,
+      "trials": 3,
+      "correct_trials": 2,
+      "scored_trials": 3,
+      "mean": 0.6666666666666666,
+      "interval": [
+        0.20765960080205476,
+        0.9385080552796012
+      ]
+    },
+    {
+      "model": "10aa37443cd948c8aebc362c01d36edc.2",
+      "category": "Instruction",
+      "n_tasks": 1,
+      "n_scored": 1,
+      "trials": 1,
+      "correct_trials": 0,
+      "scored_trials": 1,
+      "mean": 0.0,
+      "interval": [
+        0,
+        0.7934506856227534
+      ]
+    },
+    {
+      "model": "10aa37443cd948c8aebc362c01d36edc.2",
+      "category": "Teaching",
+      "n_tasks": 3,
+      "n_scored": 0,
+      "trials": 3,
+      "correct_trials": 0,
+      "scored_trials": 0,
+      "mean": null,
+      "interval": null
+    },
+    {
+      "model": "10aa37443cd948c8aebc362c01d36edc.2",
+      "category": "Creativity",
+      "n_tasks": 2,
+      "n_scored": 0,
+      "trials": 2,
+      "correct_trials": 0,
+      "scored_trials": 0,
+      "mean": null,
+      "interval": null
+    },
+    {
+      "model": "10aa37443cd948c8aebc362c01d36edc.2",
+      "category": "Behavior",
+      "n_tasks": 2,
+      "n_scored": 0,
+      "trials": 2,
+      "correct_trials": 0,
+      "scored_trials": 0,
+      "mean": null,
+      "interval": null
+    },
+    {
+      "model": "10aa37443cd948c8aebc362c01d36edc.4",
+      "category": "Mathematics",
+      "n_tasks": 5,
+      "n_scored": 5,
+      "trials": 5,
+      "correct_trials": 3,
+      "scored_trials": 5,
+      "mean": 0.6,
+      "interval": [
+        0.23072428127601946,
+        0.8823792257673482
+      ]
+    },
+    {
+      "model": "10aa37443cd948c8aebc362c01d36edc.4",
+      "category": "Logic",
+      "n_tasks": 4,
+      "n_scored": 4,
+      "trials": 4,
+      "correct_trials": 1,
+      "scored_trials": 4,
+      "mean": 0.25,
+      "interval": [
+        0.04558726080970238,
+        0.6993581574175893
+      ]
+    },
+    {
+      "model": "10aa37443cd948c8aebc362c01d36edc.4",
+      "category": "Knowledge",
+      "n_tasks": 3,
+      "n_scored": 3,
+      "trials": 3,
+      "correct_trials": 3,
+      "scored_trials": 3,
+      "mean": 1.0,
+      "interval": [
+        0.4385029682449681,
+        1
+      ]
+    },
+    {
+      "model": "10aa37443cd948c8aebc362c01d36edc.4",
+      "category": "Programming",
+      "n_tasks": 3,
+      "n_scored": 3,
+      "trials": 3,
+      "correct_trials": 2,
+      "scored_trials": 3,
+      "mean": 0.6666666666666666,
+      "interval": [
+        0.20765960080205476,
+        0.9385080552796012
+      ]
+    },
+    {
+      "model": "10aa37443cd948c8aebc362c01d36edc.4",
+      "category": "Instruction",
+      "n_tasks": 1,
+      "n_scored": 1,
+      "trials": 1,
+      "correct_trials": 0,
+      "scored_trials": 1,
+      "mean": 0.0,
+      "interval": [
+        0,
+        0.7934506856227534
+      ]
+    },
+    {
+      "model": "10aa37443cd948c8aebc362c01d36edc.4",
+      "category": "Teaching",
+      "n_tasks": 3,
+      "n_scored": 0,
+      "trials": 3,
+      "correct_trials": 0,
+      "scored_trials": 0,
+      "mean": null,
+      "interval": null
+    },
+    {
+      "model": "10aa37443cd948c8aebc362c01d36edc.4",
+      "category": "Creativity",
+      "n_tasks": 2,
+      "n_scored": 0,
+      "trials": 2,
+      "correct_trials": 0,
+      "scored_trials": 0,
+      "mean": null,
+      "interval": null
+    },
+    {
+      "model": "10aa37443cd948c8aebc362c01d36edc.4",
+      "category": "Behavior",
+      "n_tasks": 2,
+      "n_scored": 0,
+      "trials": 2,
+      "correct_trials": 0,
+      "scored_trials": 0,
+      "mean": null,
+      "interval": null
+    }
+  ],
+  "official": [
+    {
+      "model": "instruct",
+      "category": "Mathematics",
+      "n_tasks": 5,
+      "n_scored": 5,
+      "trials": 5,
+      "correct_trials": 2,
+      "scored_trials": 5,
+      "mean": 0.4,
+      "interval": [
+        0.11762077423265177,
+        0.7692757187239805
+      ]
+    },
+    {
+      "model": "instruct",
+      "category": "Logic",
+      "n_tasks": 4,
+      "n_scored": 4,
+      "trials": 4,
+      "correct_trials": 1,
+      "scored_trials": 4,
+      "mean": 0.25,
+      "interval": [
+        0.04558726080970238,
+        0.6993581574175893
+      ]
+    },
+    {
+      "model": "instruct",
+      "category": "Knowledge",
+      "n_tasks": 3,
+      "n_scored": 3,
+      "trials": 3,
+      "correct_trials": 3,
+      "scored_trials": 3,
+      "mean": 1.0,
+      "interval": [
+        0.4385029682449681,
+        1
+      ]
+    },
+    {
+      "model": "instruct",
+      "category": "Programming",
+      "n_tasks": 3,
+      "n_scored": 3,
+      "trials": 3,
+      "correct_trials": 2,
+      "scored_trials": 3,
+      "mean": 0.6666666666666666,
+      "interval": [
+        0.20765960080205476,
+        0.9385080552796012
+      ]
+    },
+    {
+      "model": "instruct",
+      "category": "Instruction",
+      "n_tasks": 1,
+      "n_scored": 1,
+      "trials": 1,
+      "correct_trials": 0,
+      "scored_trials": 1,
+      "mean": 0.0,
+      "interval": [
+        0,
+        0.7934506856227534
+      ]
+    },
+    {
+      "model": "instruct",
+      "category": "Teaching",
+      "n_tasks": 3,
+      "n_scored": 0,
+      "trials": 3,
+      "correct_trials": 0,
+      "scored_trials": 0,
+      "mean": null,
+      "interval": null
+    },
+    {
+      "model": "instruct",
+      "category": "Creativity",
+      "n_tasks": 2,
+      "n_scored": 0,
+      "trials": 2,
+      "correct_trials": 0,
+      "scored_trials": 0,
+      "mean": null,
+      "interval": null
+    },
+    {
+      "model": "instruct",
+      "category": "Behavior",
+      "n_tasks": 2,
+      "n_scored": 0,
+      "trials": 2,
+      "correct_trials": 0,
+      "scored_trials": 0,
+      "mean": null,
+      "interval": null
+    }
+  ],
+  "weight_differences": [
+    {
+      "model": "base",
+      "norm": 155.92494201660156,
+      "delta_norm": 0.0,
+      "hidden_cosine": 1.0
+    },
+    {
+      "model": "instruct",
+      "norm": 156.53604125976562,
+      "delta_norm": 15.21771240234375,
+      "hidden_cosine": 0.8028830289840698
+    },
+    {
+      "model": "10aa37443cd948c8aebc362c01d36edc.4",
+      "norm": 155.92539978027344,
+      "delta_norm": 0.40774932503700256,
+      "hidden_cosine": 0.9999740719795227
+    }
+  ],
+  "mini_delta_norm": 16.733793258666992
+}

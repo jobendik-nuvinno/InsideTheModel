@@ -1,0 +1,805 @@
+{
+  "protocol": "inside-diagnostic-1.1",
+  "suite": "3295a7ead555e271d7a87f1fa823889917d61882b2048c64e42da7352adf15ff",
+  "source_probe": "22fca0198687406388f6b0ad8453b6d6",
+  "logic_trial": [
+    {
+      "task": "l1",
+      "category": "Logic",
+      "method": "choice",
+      "model": "base",
+      "seed": 42,
+      "question": "All drals are veps. No veps are tims. Can a dral be a tim?",
+      "score": true,
+      "prompt": "Which is a unit of time?\nA. metre\nB. second\nC. litre\nAnswer with the letter only.\nAnswer: B\n\nWhich polygon has three sides?\nA. triangle\nB. square\nC. pentagon\nAnswer with the letter only.\nAnswer: A\n\nAll drals are veps. No veps are tims. Can a dral be a tim?\nA. yes\nB. no\nC. unknown\nAnswer with the letter only.\nAnswer:",
+      "template": "two shared letter-choice demonstrations v1",
+      "prompt_ids": [
+        14413,
+        314,
+        253,
+        2723,
+        282,
+        655,
+        47,
+        198,
+        49,
+        30,
+        31275,
+        198,
+        50,
+        30,
+        1796,
+        198,
+        51,
+        30,
+        1150,
+        257,
+        198,
+        21350,
+        351,
+        260,
+        4386,
+        805,
+        30,
+        198,
+        21350,
+        42,
+        389,
+        198,
+        198,
+        14413,
+        34588,
+        553,
+        1296,
+        5882,
+        47,
+        198,
+        49,
+        30,
+        14973,
+        198,
+        50,
+        30,
+        5222,
+        198,
+        51,
+        30,
+        25440,
+        5927,
+        198,
+        21350,
+        351,
+        260,
+        4386,
+        805,
+        30,
+        198,
+        21350,
+        42,
+        330,
+        198,
+        198,
+        4518,
+        1387,
+        781,
+        359,
+        1590,
+        851,
+        30,
+        2838,
+        1590,
+        851,
+        359,
+        3668,
+        99,
+        30,
+        1978,
+        253,
+        287,
+        1240,
+        325,
+        253,
+        3668,
+        47,
+        198,
+        49,
+        30,
+        9805,
+        198,
+        50,
+        30,
+        787,
+        198,
+        51,
+        30,
+        6552,
+        198,
+        21350,
+        351,
+        260,
+        4386,
+        805,
+        30,
+        198,
+        21350,
+        42
+      ],
+      "options": [
+        "yes",
+        "no",
+        "unknown"
+      ],
+      "answer": 1,
+      "prediction": 1,
+      "label_ids": [
+        [
+          330
+        ],
+        [
+          389
+        ],
+        [
+          340
+        ]
+      ],
+      "log_prob": [
+        -0.8671970367431641,
+        -0.7421970367431641,
+        -2.492197036743164
+      ]
+    },
+    {
+      "task": "l1",
+      "category": "Logic",
+      "method": "choice",
+      "model": "10aa37443cd948c8aebc362c01d36edc.2",
+      "seed": 42,
+      "question": "All drals are veps. No veps are tims. Can a dral be a tim?",
+      "score": false,
+      "prompt": "Which is a unit of time?\nA. metre\nB. second\nC. litre\nAnswer with the letter only.\nAnswer: B\n\nWhich polygon has three sides?\nA. triangle\nB. square\nC. pentagon\nAnswer with the letter only.\nAnswer: A\n\nAll drals are veps. No veps are tims. Can a dral be a tim?\nA. yes\nB. no\nC. unknown\nAnswer with the letter only.\nAnswer:",
+      "template": "two shared letter-choice demonstrations v1",
+      "prompt_ids": [
+        14413,
+        314,
+        253,
+        2723,
+        282,
+        655,
+        47,
+        198,
+        49,
+        30,
+        31275,
+        198,
+        50,
+        30,
+        1796,
+        198,
+        51,
+        30,
+        1150,
+        257,
+        198,
+        21350,
+        351,
+        260,
+        4386,
+        805,
+        30,
+        198,
+        21350,
+        42,
+        389,
+        198,
+        198,
+        14413,
+        34588,
+        553,
+        1296,
+        5882,
+        47,
+        198,
+        49,
+        30,
+        14973,
+        198,
+        50,
+        30,
+        5222,
+        198,
+        51,
+        30,
+        25440,
+        5927,
+        198,
+        21350,
+        351,
+        260,
+        4386,
+        805,
+        30,
+        198,
+        21350,
+        42,
+        330,
+        198,
+        198,
+        4518,
+        1387,
+        781,
+        359,
+        1590,
+        851,
+        30,
+        2838,
+        1590,
+        851,
+        359,
+        3668,
+        99,
+        30,
+        1978,
+        253,
+        287,
+        1240,
+        325,
+        253,
+        3668,
+        47,
+        198,
+        49,
+        30,
+        9805,
+        198,
+        50,
+        30,
+        787,
+        198,
+        51,
+        30,
+        6552,
+        198,
+        21350,
+        351,
+        260,
+        4386,
+        805,
+        30,
+        198,
+        21350,
+        42
+      ],
+      "options": [
+        "yes",
+        "no",
+        "unknown"
+      ],
+      "answer": 1,
+      "prediction": 0,
+      "label_ids": [
+        [
+          330
+        ],
+        [
+          389
+        ],
+        [
+          340
+        ]
+      ],
+      "log_prob": [
+        -0.8073024749755859,
+        -0.8073024749755859,
+        -2.432302474975586
+      ]
+    },
+    {
+      "task": "l1",
+      "category": "Logic",
+      "method": "choice",
+      "model": "10aa37443cd948c8aebc362c01d36edc.4",
+      "seed": 42,
+      "question": "All drals are veps. No veps are tims. Can a dral be a tim?",
+      "score": false,
+      "prompt": "Which is a unit of time?\nA. metre\nB. second\nC. litre\nAnswer with the letter only.\nAnswer: B\n\nWhich polygon has three sides?\nA. triangle\nB. square\nC. pentagon\nAnswer with the letter only.\nAnswer: A\n\nAll drals are veps. No veps are tims. Can a dral be a tim?\nA. yes\nB. no\nC. unknown\nAnswer with the letter only.\nAnswer:",
+      "template": "two shared letter-choice demonstrations v1",
+      "prompt_ids": [
+        14413,
+        314,
+        253,
+        2723,
+        282,
+        655,
+        47,
+        198,
+        49,
+        30,
+        31275,
+        198,
+        50,
+        30,
+        1796,
+        198,
+        51,
+        30,
+        1150,
+        257,
+        198,
+        21350,
+        351,
+        260,
+        4386,
+        805,
+        30,
+        198,
+        21350,
+        42,
+        389,
+        198,
+        198,
+        14413,
+        34588,
+        553,
+        1296,
+        5882,
+        47,
+        198,
+        49,
+        30,
+        14973,
+        198,
+        50,
+        30,
+        5222,
+        198,
+        51,
+        30,
+        25440,
+        5927,
+        198,
+        21350,
+        351,
+        260,
+        4386,
+        805,
+        30,
+        198,
+        21350,
+        42,
+        330,
+        198,
+        198,
+        4518,
+        1387,
+        781,
+        359,
+        1590,
+        851,
+        30,
+        2838,
+        1590,
+        851,
+        359,
+        3668,
+        99,
+        30,
+        1978,
+        253,
+        287,
+        1240,
+        325,
+        253,
+        3668,
+        47,
+        198,
+        49,
+        30,
+        9805,
+        198,
+        50,
+        30,
+        787,
+        198,
+        51,
+        30,
+        6552,
+        198,
+        21350,
+        351,
+        260,
+        4386,
+        805,
+        30,
+        198,
+        21350,
+        42
+      ],
+      "options": [
+        "yes",
+        "no",
+        "unknown"
+      ],
+      "answer": 1,
+      "prediction": 0,
+      "label_ids": [
+        [
+          330
+        ],
+        [
+          389
+        ],
+        [
+          340
+        ]
+      ],
+      "log_prob": [
+        -0.8070735931396484,
+        -0.8070735931396484,
+        -2.4320735931396484
+      ]
+    }
+  ],
+  "token_experiment": "6deb3398dca64af585833d55c416cc11",
+  "token_distributions": [
+    {
+      "model": "base",
+      "identity": {
+        "id": "base",
+        "family": "SmolLM2 1.7B",
+        "repo": "HuggingFaceTB/SmolLM2-1.7B",
+        "revision": "effd688a12921b4cc83e3312b6feb579f70f9c71",
+        "stage": "base"
+      },
+      "prompt": "The ocean is",
+      "template": "verbatim shared text",
+      "inputs": [
+        {
+          "id": 504,
+          "text": "The"
+        },
+        {
+          "id": 5065,
+          "text": " ocean"
+        },
+        {
+          "id": 314,
+          "text": " is"
+        }
+      ],
+      "entropy_bits": 7.0076751708984375,
+      "top": [
+        {
+          "id": 253,
+          "text": " a",
+          "p": 0.20803484320640564
+        },
+        {
+          "id": 260,
+          "text": " the",
+          "p": 0.09826870262622833
+        },
+        {
+          "id": 354,
+          "text": " an",
+          "p": 0.04096449166536331
+        },
+        {
+          "id": 441,
+          "text": " not",
+          "p": 0.036151036620140076
+        },
+        {
+          "id": 2073,
+          "text": " full",
+          "p": 0.024846218526363373
+        },
+        {
+          "id": 582,
+          "text": " one",
+          "p": 0.02192671410739422
+        },
+        {
+          "id": 653,
+          "text": " our",
+          "p": 0.013299223966896534
+        },
+        {
+          "id": 1478,
+          "text": " home",
+          "p": 0.013299223966896534
+        },
+        {
+          "id": 702,
+          "text": " like",
+          "p": 0.013299223966896534
+        },
+        {
+          "id": 281,
+          "text": " in",
+          "p": 0.011736525222659111
+        },
+        {
+          "id": 1035,
+          "text": " very",
+          "p": 0.011736525222659111
+        },
+        {
+          "id": 588,
+          "text": " so",
+          "p": 0.010357446037232876
+        },
+        {
+          "id": 4749,
+          "text": " vast",
+          "p": 0.00914041418582201
+        },
+        {
+          "id": 597,
+          "text": " also",
+          "p": 0.00914041418582201
+        },
+        {
+          "id": 216,
+          "text": " ",
+          "p": 0.007118560839444399
+        },
+        {
+          "id": 8441,
+          "text": " alive",
+          "p": 0.007118560839444399
+        }
+      ],
+      "selected": {
+        "id": 42,
+        "text": ":",
+        "p": 1.2909471479360946e-05
+      }
+    },
+    {
+      "model": "instruct",
+      "identity": {
+        "id": "instruct",
+        "family": "SmolLM2 1.7B",
+        "repo": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+        "revision": "31b70e2e869a7173562077fd711b654946d38674",
+        "stage": "instruct"
+      },
+      "prompt": "The ocean is",
+      "template": "verbatim shared text",
+      "inputs": [
+        {
+          "id": 504,
+          "text": "The"
+        },
+        {
+          "id": 5065,
+          "text": " ocean"
+        },
+        {
+          "id": 314,
+          "text": " is"
+        }
+      ],
+      "entropy_bits": 4.8818559646606445,
+      "top": [
+        {
+          "id": 253,
+          "text": " a",
+          "p": 0.38342681527137756
+        },
+        {
+          "id": 1478,
+          "text": " home",
+          "p": 0.06662958860397339
+        },
+        {
+          "id": 4749,
+          "text": " vast",
+          "p": 0.051891181617975235
+        },
+        {
+          "id": 354,
+          "text": " an",
+          "p": 0.0457938052713871
+        },
+        {
+          "id": 2073,
+          "text": " full",
+          "p": 0.03566424921154976
+        },
+        {
+          "id": 260,
+          "text": " the",
+          "p": 0.03566424921154976
+        },
+        {
+          "id": 30055,
+          "text": " teeming",
+          "p": 0.02163146436214447
+        },
+        {
+          "id": 441,
+          "text": " not",
+          "p": 0.02163146436214447
+        },
+        {
+          "id": 702,
+          "text": " like",
+          "p": 0.02163146436214447
+        },
+        {
+          "id": 597,
+          "text": " also",
+          "p": 0.02163146436214447
+        },
+        {
+          "id": 957,
+          "text": " my",
+          "p": 0.01684660091996193
+        },
+        {
+          "id": 1129,
+          "text": " often",
+          "p": 0.014867071993649006
+        },
+        {
+          "id": 582,
+          "text": " one",
+          "p": 0.011578486301004887
+        },
+        {
+          "id": 588,
+          "text": " so",
+          "p": 0.011578486301004887
+        },
+        {
+          "id": 8441,
+          "text": " alive",
+          "p": 0.007957770489156246
+        },
+        {
+          "id": 1343,
+          "text": " known",
+          "p": 0.007022708188742399
+        }
+      ],
+      "selected": {
+        "id": 42,
+        "text": ":",
+        "p": 3.4277500162716024e-06
+      }
+    },
+    {
+      "model": "10aa37443cd948c8aebc362c01d36edc.4",
+      "identity": {
+        "id": "10aa37443cd948c8aebc362c01d36edc.4",
+        "family": "SmolLM2 1.7B",
+        "repo": "HuggingFaceTB/SmolLM2-1.7B",
+        "revision": "effd688a12921b4cc83e3312b6feb579f70f9c71",
+        "stage": "sft",
+        "parent": "base",
+        "step": 4,
+        "run": "10aa37443cd948c8aebc362c01d36edc",
+        "artifact": "adapters/10aa37443cd948c8aebc362c01d36edc/000004",
+        "dataset": "5560f2bf215e74670463",
+        "adapter_config": {
+          "num_layers": 2,
+          "fine_tune_type": "lora",
+          "lora_parameters": {
+            "rank": 4,
+            "scale": 4.0,
+            "dropout": 0.0,
+            "keys": [
+              "self_attn.q_proj",
+              "self_attn.v_proj"
+            ]
+          }
+        }
+      },
+      "prompt": "The ocean is",
+      "template": "verbatim shared text",
+      "inputs": [
+        {
+          "id": 504,
+          "text": "The"
+        },
+        {
+          "id": 5065,
+          "text": " ocean"
+        },
+        {
+          "id": 314,
+          "text": " is"
+        }
+      ],
+      "entropy_bits": 6.999581336975098,
+      "top": [
+        {
+          "id": 253,
+          "text": " a",
+          "p": 0.20912091434001923
+        },
+        {
+          "id": 260,
+          "text": " the",
+          "p": 0.09878172725439072
+        },
+        {
+          "id": 354,
+          "text": " an",
+          "p": 0.041178349405527115
+        },
+        {
+          "id": 441,
+          "text": " not",
+          "p": 0.03633976727724075
+        },
+        {
+          "id": 2073,
+          "text": " full",
+          "p": 0.024975931271910667
+        },
+        {
+          "id": 582,
+          "text": " one",
+          "p": 0.022041184827685356
+        },
+        {
+          "id": 653,
+          "text": " our",
+          "p": 0.013368654064834118
+        },
+        {
+          "id": 1478,
+          "text": " home",
+          "p": 0.013368654064834118
+        },
+        {
+          "id": 702,
+          "text": " like",
+          "p": 0.013368654064834118
+        },
+        {
+          "id": 1035,
+          "text": " very",
+          "p": 0.011797796934843063
+        },
+        {
+          "id": 588,
+          "text": " so",
+          "p": 0.01041151862591505
+        },
+        {
+          "id": 281,
+          "text": " in",
+          "p": 0.01041151862591505
+        },
+        {
+          "id": 4749,
+          "text": " vast",
+          "p": 0.009188132360577583
+        },
+        {
+          "id": 597,
+          "text": " also",
+          "p": 0.009188132360577583
+        },
+        {
+          "id": 8441,
+          "text": " alive",
+          "p": 0.007155723869800568
+        },
+        {
+          "id": 1811,
+          "text": " always",
+          "p": 0.00631490396335721
+        }
+      ],
+      "selected": {
+        "id": 42,
+        "text": ":",
+        "p": 1.2190635061415378e-05
+      }
+    }
+  ]
+}

@@ -459,6 +459,9 @@ function evaluation(r) {
           "</summary><p>" +
           esc(x.question) +
           "</p>" +
+          (x.log_prob?.filter((v) => v === Math.max(...x.log_prob)).length > 1
+            ? '<p class="reportnote">Exact tie for the highest label log probability. The declared scoring rule picks the earliest option in the fixed order.</p>'
+            : "") +
           (x.generation
             ? "<pre>" + esc(x.generation.response) + "</pre>"
             : "") +
