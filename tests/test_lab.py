@@ -191,17 +191,21 @@ def test_training():
             dict(prompt=q, chosen=a, rejected=b, source="authored test fixture"),
         )
         pairs.append(str(i))
+    dpo_events = []
     dpo = train(
         "preference",
         c.model_copy(update=dict(steps=1, preferences=pairs, parent=r["final"])),
         "dpo",
-        noop,
+        lambda **e: dpo_events.append(e),
     )
     assert (
         dpo["method"] == "dpo"
         and dpo["parent"]["id"] == r["final"]
         and dpo["distance"] > 0
     )
+    assert next(
+        e["validation_loss"] for e in dpo_events if e.get("step") == 0
+    ) == pytest.approx(np.log(2), abs=1e-5)
     assert compare_one(dpo["final"], c, noop)["output_tokens"] > 0
     assert hashfile("base") == original
 

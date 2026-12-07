@@ -781,7 +781,9 @@ async function render() {
         title(
           "EXPERIMENT RECORD",
           kindName(r.kind),
-          "Saved settings, measurements and artifacts.",
+          ["compare", "tokens", "weights", "mini"].includes(r.kind)
+            ? r.config.prompt
+            : "Saved settings, measurements and artifacts.",
           '<a class="button" href="#history">Experiment history</a>',
         ) +
         '<div id="out">' +

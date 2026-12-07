@@ -10,7 +10,7 @@ from .benchmarks import TASKS, VERSION, wilson
 from .engine import effective, generate, identity, input_ids, opened
 
 IMAGE = "python@sha256:c5ba3deef00c7758561a0f03c26f44f10589263d40e732b8748e0d1f38f6dd89"
-PROTOCOL = "inside-diagnostic-1.0"
+PROTOCOL = "inside-diagnostic-1.1"
 
 
 def sandbox_image():
@@ -116,7 +116,14 @@ def assess_one(model, tok, key, c, t, seed, image):
             + "\n".join(chr(65 + i) + ". " + x for i, x in enumerate(t["options"]))
             + "\nAnswer with the letter only.\nAnswer:"
         )
-        text, template = effective(tok, key, body, c.mode)
+        if c.mode == "few-shot":
+            demos = (
+                "Which is a unit of time?\nA. metre\nB. second\nC. litre\nAnswer with the letter only.\nAnswer: B\n\n"
+                "Which polygon has three sides?\nA. triangle\nB. square\nC. pentagon\nAnswer with the letter only.\nAnswer: A\n\n"
+            )
+            text, template = demos + body, "two shared letter-choice demonstrations v1"
+        else:
+            text, template = effective(tok, key, body, c.mode)
         ids = input_ids(tok, text)
         logits = model(mx.array([ids]))[0, -1].astype(mx.float32)
         labels = [

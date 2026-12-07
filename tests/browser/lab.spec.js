@@ -49,6 +49,15 @@ test("test_browser: compare real checkpoints, step logits, create a dataset and 
   await expect(
     page.getByRole("heading", { name: "Capability trajectory" }),
   ).toBeVisible();
+  await page
+    .getByLabel("Alternate prompting protocol")
+    .selectOption("few-shot");
+  await page
+    .getByRole("button", { name: "Re-evaluate saved checkpoints" })
+    .click();
+  await expect(
+    page.getByRole("heading", { name: "Sensitivity by task" }),
+  ).toBeVisible();
   expect(errors).toEqual([]);
 });
 test("miniature forward pass and mobile navigation", async ({ page }) => {
