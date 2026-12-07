@@ -1,0 +1,17 @@
+{
+  "schema": "agentvision.evidence/1",
+  "run_id": "20261207T140428Z-a69626c-run",
+  "slice": "",
+  "requirements": [],
+  "command": "./scripts/test.sh",
+  "exit_code": 0,
+  "result": "pass",
+  "commit": "a69626c7bd225fa281b4b228278dca6abd116312",
+  "branch": "main",
+  "tree_clean": true,
+  "started_at": "2026-12-07T14:04:28Z",
+  "finished_at": "2026-12-07T14:05:11Z",
+  "duration_s": 43,
+  "cwd": "",
+  "output_tail": "..........                                                               [100%]\n10 passed in 12.23s\n\n> inside-the-model@0.1.0 test\n> node --test tests/components.test.js && playwright test\n\nTAP version 13\n# Subtest: renders measurements, units and accessible hover values\nok 1 - renders measurements, units and accessible hover values\n  ---\n  duration_ms: 11.373542\n  type: 'test'\n  ...\n# Subtest: trace selector exposes the actual selected token\nok 2 - trace selector exposes the actual selected token\n  ---\n  duration_ms: 0.276583\n  type: 'test'\n  ...\n1..2\n# tests 2\n# suites 0\n# pass 2\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 107.853333\n[WebServer] INFO:     Started server process [40740]\n[WebServer] INFO:     Waiting for application startup.\n[WebServer] INFO:     Application startup complete.\n[WebServer] INFO:     Uvicorn running on http://127.0.0.1:18741 (Press CTRL+C to quit)\n\nRunning 2 tests using 1 worker\n\n(node:40781) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.\n(Use `node --trace-warnings ...` to show where the warning was created)\n  ✓  1 tests/browser/lab.spec.js:2:1 › test_browser: compare real checkpoints, step logits, create a dataset and run a matched study (25.7s)\n  ✓  2 tests/browser/lab.spec.js:70:1 › miniature forward pass and mobile navigation (2.1s)\n\n  2 passed (29.8s)"
+}

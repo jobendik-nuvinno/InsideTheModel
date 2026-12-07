@@ -2,7 +2,7 @@
 id: S06
 title: Laboratory workspace
 milestone: M1
-status: active
+status: done
 requirements: [R-006]
 depends_on: []
 blocked_by: ""
@@ -13,4 +13,8 @@ Operate scientific workflows through a responsive offline interface and tutorial
 
 ## Acceptance
 
-- [ ] Operate scientific workflows through a responsive offline interface and tutorial (R-006) · test: "test_browser"
+- [x] Operate scientific workflows through a responsive offline interface and tutorial (R-006) · test: "test_browser"
+
+## Outcome
+
+The browser tests exercised real comparisons, preference capture, token stepping, dataset revision, training, matched evaluation, prompt sensitivity and mobile navigation. [Full-suite evidence](../evidence/20261207T140428Z-a69626c-run.json).
