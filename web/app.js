@@ -20,7 +20,7 @@ import {
   date,
   listrow,
 } from "./ui.js";
-import { result, trace } from "./results.js";
+import { result, trace, measuredCell } from "./results.js";
 const $ = (s) => document.querySelector(s),
   main = $("#main");
 const groups = [
@@ -495,6 +495,16 @@ function experiment(kind) {
       field("batch", "Batch size", 4) +
       field("max_tokens", "Generation length", 24) +
       '</div><details><summary>Architecture · new initializations</summary><div class="fields">' +
+      '<label class="field">Architecture preset<select id="mini-preset">' +
+      options(
+        [
+          ["micro", "Microscope · 1 layer"],
+          ["default", "Small decoder · 2 layers"],
+          ["wide", "Wider decoder · 4 layers"],
+        ],
+        "default",
+      ) +
+      "</select></label>" +
       field("vocab", "Vocabulary size", 96) +
       field("context", "Context length", 32) +
       field("width", "Embedding width", 32) +
@@ -1001,8 +1011,31 @@ main.addEventListener("click", async (e) => {
     showErr(err);
   }
 });
+function inspectCell(e) {
+  const el = e.target.closest("#trace .cell");
+  if (!el || !active?.result) return;
+  const stage = $("#trace select").selectedOptions[0].text;
+  $("#cell-value").textContent = measuredCell(
+    active.result,
+    stage,
+    Number(el.dataset.row),
+    Number(el.dataset.col),
+  );
+}
+main.addEventListener("focusin", inspectCell);
+main.addEventListener("click", inspectCell);
 main.addEventListener("change", async (e) => {
   try {
+    if (e.target.id === "mini-preset") {
+      const dims = {
+        micro: [12, 8, 2, 1, 16],
+        default: [32, 32, 4, 2, 64],
+        wide: [64, 64, 4, 4, 128],
+      }[e.target.value];
+      ["context", "width", "heads", "depth", "ff"].forEach(
+        (k, i) => (e.target.form.elements[k].value = dims[i]),
+      );
+    }
     if (e.target.id === "file" && e.target.files.length)
       $("#ds-form").rows.value = await e.target.files[0].text();
     if (e.target.name === "stage") {

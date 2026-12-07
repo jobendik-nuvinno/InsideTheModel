@@ -120,7 +120,11 @@ export const matrix = (values) => {
         row
           .map(
             (v, j) =>
-              '<span class="cell" tabindex="0" title="[' +
+              '<span class="cell" tabindex="0" data-row="' +
+              i +
+              '" data-col="' +
+              j +
+              '" title="[' +
               i +
               ", " +
               j +

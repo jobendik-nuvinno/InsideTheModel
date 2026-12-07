@@ -72,7 +72,8 @@ export function trace(r, index) {
       '</p><div class="facts">shape [' +
       v.shape.join(", ") +
       "] · hover or focus a cell for its coordinates</div>" +
-      matrix(v.values)
+      matrix(v.values) +
+      '<output id="cell-value" class="facts" aria-live="polite">Select a cell to inspect its value.</output>'
     : k === "Input text"
       ? "<p>Context retained for this pass</p><pre>" +
         esc(r.input_text) +
@@ -116,6 +117,28 @@ export function trace(r, index) {
     "</h3>" +
     value
   );
+}
+export function measuredCell(r, stage, i, j) {
+  const data = r.trace[stage].values,
+    value = data[i][j];
+  let text =
+    stage + " [" + i + ", " + j + "] = " + (value === null ? "−∞" : value);
+  if (stage === "Scaled dot products") {
+    const q = r.trace["Queries · head 0"].values[i],
+      k = r.trace["Keys · head 0"].values[j];
+    text +=
+      " · (" +
+      q.map((x, h) => num(x, 4) + " × " + num(k[h], 4)).join(" + ") +
+      ") / √" +
+      q.length;
+  }
+  if (stage === "Weighted values") {
+    const a = r.trace["Attention softmax"].values[i],
+      v = r.trace["Values · head 0"].values;
+    text +=
+      " · " + a.map((x, h) => num(x, 4) + " × " + num(v[h][j], 4)).join(" + ");
+  }
+  return text;
 }
 function training(r) {
   let res = r.result || {},
