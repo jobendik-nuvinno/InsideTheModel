@@ -1,0 +1,66 @@
+{
+  "schema": "agentvision.requirements/1",
+  "source": "User project specification, 2026-12-07",
+  "requirements": [
+    {
+      "id": "R-001",
+      "title": "Local instrument",
+      "text": "Load pinned weights and persist sequential MLX jobs across restarts",
+      "source": "Project brief §§2–6, 19, 21",
+      "priority": "must",
+      "acceptance": [
+        "Load pinned weights and persist sequential MLX jobs across restarts"
+      ]
+    },
+    {
+      "id": "R-002",
+      "title": "Controlled evaluation",
+      "text": "Compare task-level measurements under matched prompts and report paired regressions",
+      "source": "Project brief §§6–9, 14, 20",
+      "priority": "must",
+      "acceptance": [
+        "Compare task-level measurements under matched prompts and report paired regressions"
+      ]
+    },
+    {
+      "id": "R-003",
+      "title": "Post-training",
+      "text": "Create versioned splits and train, reload and inspect frozen-base LoRA and DPO derivatives",
+      "source": "Project brief §§3, 10–12, 15–16",
+      "priority": "must",
+      "acceptance": [
+        "Create versioned splits and train, reload and inspect frozen-base LoRA and DPO derivatives"
+      ]
+    },
+    {
+      "id": "R-004",
+      "title": "Inference microscopy",
+      "text": "Inspect real logits, weight differences and activation vectors",
+      "source": "Project brief §§11–13",
+      "priority": "must",
+      "acceptance": [
+        "Inspect real logits, weight differences and activation vectors"
+      ]
+    },
+    {
+      "id": "R-005",
+      "title": "Miniature transformer",
+      "text": "Train a tiny GPT from initialization and inspect the numerical forward pass",
+      "source": "Project brief §§17–18",
+      "priority": "must",
+      "acceptance": [
+        "Train a tiny GPT from initialization and inspect the numerical forward pass"
+      ]
+    },
+    {
+      "id": "R-006",
+      "title": "Laboratory workspace",
+      "text": "Operate scientific workflows through a responsive offline interface and tutorial",
+      "source": "Project brief §§5–6, 19–28",
+      "priority": "must",
+      "acceptance": [
+        "Operate scientific workflows through a responsive offline interface and tutorial"
+      ]
+    }
+  ]
+}
