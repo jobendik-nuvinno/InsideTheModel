@@ -842,7 +842,18 @@ function recordView(r) {
         data.comparisons
           .map((p) => "<h3>Step " + p.step + "</h3>" + pairedView(p))
           .join("") +
-        detail("Linked experiment IDs", data.records),
+        '<div class="actions gutter">' +
+        Object.entries(data.records)
+          .map(
+            ([phase, id]) =>
+              '<a class="button" href="#run/' +
+              esc(id) +
+              '">' +
+              esc(phase) +
+              " record ↗</a>",
+          )
+          .join("") +
+        "</div>",
     );
   }
   if (r.kind === "study" && r.result) {
@@ -877,7 +888,23 @@ function recordView(r) {
           num(x.original),
           num(x.alternative),
         ]),
-      ),
+      ) +
+        "<details><summary>Inspect alternate-protocol trial evidence</summary>" +
+        r.result.rows
+          .map((x) => {
+            const tie =
+              x.log_prob?.filter((v) => v === Math.max(...x.log_prob)).length >
+              1;
+            return detail(
+              short(x.model) +
+                " · " +
+                x.task +
+                (tie ? " · tied maximum, first option wins" : ""),
+              x,
+            );
+          })
+          .join("") +
+        "</details>",
     );
   if (
     r.kind === "evaluate" &&
