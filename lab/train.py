@@ -10,6 +10,7 @@ import psutil
 from mlx.utils import tree_flatten,tree_map
 from mlx_lm.tuner.utils import linear_to_lora_layers
 from . import store
+from .registry import VOCAB,WIDTH,FAMILY
 from .datasets import normalize,similar
 from .benchmarks import TASKS
 from .engine import encode,identity,opened
@@ -72,7 +73,7 @@ def train(key,c,method,notify):
     parent=c.parent or "base"
     if parent=="instruct" or (method=="sft" and parent!="base"): raise ValueError("SFT starts from the registered base; DPO may continue an SFT adapter")
     if method=="dpo" and parent!="base" and identity(parent)["stage"]!="sft": raise ValueError("Select a base or SFT parent for DPO")
-    estimated=6*2**30+c.batch*512*(49152*12+c.layers*2048*32)
+    estimated=6*2**30+c.batch*512*(VOCAB*12+c.layers*WIDTH*32)
     if estimated>psutil.virtual_memory().available*.8: raise ValueError("Training estimate exceeds 80% of available memory")
     mx.random.seed(c.seed)
     rng=random.Random(c.seed)
@@ -138,7 +139,7 @@ def train(key,c,method,notify):
                 mx.save_safetensors(str(path/"adapters.safetensors"),params)
                 (path/"adapter_config.json").write_text(json.dumps(cfg))
                 ident=f"{key}.{step}"
-                meta=dict(id=ident,repo=origin["repo"],revision=origin["revision"],stage=method,parent=parent,
+                meta=dict(id=ident,family=FAMILY,repo=origin["repo"],revision=origin["revision"],stage=method,parent=parent,
                           step=step,run=key,artifact=rel,dataset=c.dataset if method=="sft" else None,adapter_config=cfg)
                 tmp=path/"pending.json"
                 tmp.write_text(json.dumps(meta))

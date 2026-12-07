@@ -1,5 +1,6 @@
 """SQLite handles records; tensor artifacts live under immutable experiment IDs."""
 import json
+import hashlib
 import os
 import platform
 import sqlite3
@@ -34,7 +35,10 @@ def init():
         """)
 
 def environment():
-    return dict(python=sys.version.split()[0], platform=platform.platform(), machine=platform.machine(),
+    code=hashlib.sha256()
+    for file in sorted(Path(__file__).parent.glob("*.py")):
+        code.update(file.name.encode()+file.read_bytes())
+    return dict(engine_sha256=code.hexdigest(),python=sys.version.split()[0], platform=platform.platform(), machine=platform.machine(),
                 packages={k:version(k) for k in ["mlx","mlx-lm","transformers","tokenizers","numpy","fastapi"]})
 
 def create(kind, config):

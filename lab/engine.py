@@ -9,7 +9,7 @@ from mlx_lm import load, stream_generate
 from mlx_lm.sample_utils import make_sampler
 from mlx_lm.models.base import create_attention_mask
 from . import store
-from .registry import MODELS, snapshot
+from .registry import CONTEXT,FAMILY,MODELS,snapshot
 
 def variants():
     out=[]
@@ -21,7 +21,7 @@ def variants():
 def identity(key):
     if key in MODELS:
         repo,rev=MODELS[key]
-        return dict(id=key,repo=repo,revision=rev,stage=key)
+        return dict(id=key,family=FAMILY,repo=repo,revision=rev,stage=key)
     for v in variants():
         if v["id"]==key: return v
     raise ValueError("Unknown checkpoint: "+key)
@@ -58,7 +58,7 @@ def encode(tok,text):
 
 def input_ids(tok,text,suffix=(),reserve=0):
     ids=encode(tok,text)+list(suffix)
-    if not ids or len(ids)+reserve>8192: raise ValueError("Input is empty or exceeds the 8192-token context")
+    if not ids or len(ids)+reserve>CONTEXT: raise ValueError(f"Input is empty or exceeds the {CONTEXT}-token context")
     return ids
 
 def generate(model,tok,key,prompt,mode,c,seed):
@@ -84,7 +84,7 @@ def generate(model,tok,key,prompt,mode,c,seed):
     elapsed=time.perf_counter()-started
     return dict(model=key,identity=identity(key),prompt=text,prompt_ids=ids,template=template,
                 response=output,seconds=elapsed,output_tokens=count,output_ids=tokens,
-                tokens_per_second=count/elapsed,context_used=len(ids)+count,context_limit=8192,
+                tokens_per_second=count/elapsed,context_used=len(ids)+count,context_limit=CONTEXT,
                 finish=status,seed=seed,temperature=c.temperature,top_p=c.top_p,max_tokens=c.max_tokens,stops=c.stops)
 
 def compare_one(key,c,notify):
@@ -110,7 +110,11 @@ def inspect_one(key,c,notify):
         block=model.layers[c.layer]
         group=block.self_attn if c.group.endswith("proj") and c.group[0] in "qkvo" else block.mlp
         proj=getattr(group,c.group)
-        weight=(proj.fuse().weight if hasattr(proj,"fuse") else proj.weight).astype(mx.float32)
+        if hasattr(proj,"lora_a"):
+            base=proj.linear.weight.astype(mx.float32)
+            weight=base+proj.scale*(proj.lora_b.T.astype(mx.float32)@proj.lora_a.T.astype(mx.float32))
+        else:
+            weight=proj.weight.astype(mx.float32)
         ids=input_ids(tok,c.prompt)
         h=model.model.embed_tokens(mx.array([ids]))
         mask=create_attention_mask(h,None)

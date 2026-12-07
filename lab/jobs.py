@@ -43,6 +43,10 @@ class Queue:
         code=child.wait()
         with self.lock:
             store.finish(key,"failed",error=f"Worker exited ({code}). See logs/{key}.log")
+            rec=store.record(key)
+            for ev in rec["events"]:
+                if "child" in ev:
+                    store.finish(ev["child"],"interrupted",error="Parent study ended")
             self.current=self.process=None
 
     def cancel(self,key):

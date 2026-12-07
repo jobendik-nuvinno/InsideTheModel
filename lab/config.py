@@ -1,6 +1,8 @@
 from typing import Literal
 from pydantic import BaseModel, Field, ConfigDict, model_validator
 
+from .registry import VOCAB, LAYERS
+
 class Settings(BaseModel):
     model_config = ConfigDict(extra="forbid", allow_inf_nan=False)
     models: list[str] = Field(default_factory=lambda:["base","instruct"], min_length=1,max_length=16)
@@ -17,15 +19,15 @@ class Settings(BaseModel):
     batch: int = Field(1,ge=1,le=8)
     accumulation: int = Field(1,ge=1,le=32)
     lr: float = Field(0.0002,gt=0,le=0.05)
-    layers: int = Field(2,ge=1,le=24)
+    layers: int = Field(2,ge=1,le=LAYERS)
     rank: int = Field(4,ge=1,le=64)
     scale: float = Field(4,gt=0,le=128)
     every: int = Field(2,ge=1,le=10000)
     beta: float = Field(0.1,gt=0,le=2)
     preferences: list[str] = Field(default_factory=list,max_length=1024)
-    layer: int = Field(23,ge=0,le=23)
+    layer: int = Field(LAYERS-1,ge=0,le=LAYERS-1)
     group: Literal["q_proj","k_proj","v_proj","o_proj","gate_proj","up_proj","down_proj"]="q_proj"
-    selected: int | None = Field(None,ge=0,lt=49152)
+    selected: int | None = Field(None,ge=0,lt=VOCAB)
     prefix_ids: list[int] = Field(default_factory=list,max_length=1024)
     parent: str = ""
     mini_stage: Literal["initialize","pretrain","sft","inspect"]="initialize"
@@ -43,6 +45,6 @@ class Settings(BaseModel):
         if len(set(self.models))!=len(self.models): raise ValueError("Select distinct models")
         if len(set(self.seeds))!=len(self.seeds) or any(not 0<=x<=2147483647 for x in self.seeds):
             raise ValueError("Evaluation seeds must be unique nonnegative 32-bit integers")
-        if any(not 0<=x<49152 for x in self.prefix_ids): raise ValueError("Invalid token ID")
+        if any(not 0<=x<VOCAB for x in self.prefix_ids): raise ValueError("Invalid token ID")
         return self
 

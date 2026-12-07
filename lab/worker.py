@@ -18,6 +18,9 @@ def run(key):
     if kind=="compare": return dict(rows=[compare_one(k,c,notify) for k in c.models])
     if kind=="tokens": return dict(rows=[token_one(k,c,notify) for k in c.models])
     if kind=="weights": return inspect(c,notify)
+    if kind=="study":
+        from .study import study
+        return study(key,c,notify)
     if kind=="evaluate": return evaluate(c,notify)
     if kind in ["sft","dpo"]: return train(key,c,kind,notify)
     if kind=="mini": return miniature(key,c,notify)

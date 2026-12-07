@@ -1,4 +1,7 @@
 import csv
+import time
+import subprocess
+import re
 import io
 import json
 import os
@@ -19,12 +22,17 @@ from .benchmarks import TASKS,VERSION
 from .config import Settings
 from .datasets import dataset,seed_examples
 from .jobs import Queue
-from .registry import MODELS,snapshot
+from .registry import FAMILY,LAYERS,VOCAB,MODELS,snapshot
 
 @asynccontextmanager
 async def lifespan(app):
     store.init()
+    profile_path=store.ROOT/"family.json"
+    fingerprint={"family":FAMILY,"models":{k:list(v) for k,v in MODELS.items()}}
+    if profile_path.exists() and json.loads(profile_path.read_text())!=fingerprint:
+        raise ValueError("This workspace belongs to another checkpoint family")
     q=Queue()
+    profile_path.write_text(json.dumps(fingerprint))
     try:
         seed_examples()
         app.state.queue=q
@@ -43,6 +51,17 @@ async def local_origin(request:Request,call_next):
 
 @app.exception_handler(ValueError)
 async def invalid(request,exc): return JSONResponse({"detail":str(exc)},status_code=422)
+
+_pressure=(0,None)
+def memory_pressure():
+    global _pressure
+    if time.monotonic()-_pressure[0]>10:
+        try:
+            text=subprocess.check_output(["/usr/bin/memory_pressure","-Q"],timeout=2,text=True)
+            match=re.search(r"System-wide memory free percentage: (\d+)%",text)
+            _pressure=(time.monotonic(),int(match[1]) if match else None)
+        except (OSError,subprocess.SubprocessError): _pressure=(time.monotonic(),None)
+    return _pressure[1]
 
 @app.get("/api/state")
 def state():
@@ -64,22 +83,22 @@ def state():
         try: worker_rss=psutil.Process(q.process.pid).memory_info().rss
         except (psutil.Error,AttributeError): pass
     ram=psutil.virtual_memory()
-    return dict(models=models,loaded=loaded,current=current,history=store.history(),suite=VERSION,
+    return dict(family=FAMILY,layers=LAYERS,vocab=VOCAB,models=models,loaded=loaded,current=current,history=store.history(),suite=VERSION,
                 device=platform.machine(),memory=dict(total=ram.total,available=ram.available,
-                server_rss=psutil.Process().memory_info().rss,worker_rss=worker_rss),
+                pressure_free_percent=memory_pressure(),server_rss=psutil.Process().memory_info().rss,worker_rss=worker_rss),
                 datasets=[{k:v for k,v in d.items() if k!="splits"}|{"counts":{k:len(v) for k,v in d["splits"].items()}} for d in store.items("datasets")],
                 preferences=store.items("preferences"),reviews=store.items("reviews"))
 
 @app.post("/api/jobs/{kind}",status_code=202)
-def submit(kind:Literal["compare","tokens","weights","evaluate","sft","dpo","mini"],c:Settings):
+def submit(kind:Literal["compare","tokens","weights","evaluate","sft","dpo","mini","study"],c:Settings):
     from .engine import identity
     if kind!="mini":
         for k in c.models: identity(k)
-    if kind=="sft": store.item("datasets",c.dataset)
+    if kind in ["sft","study"]: store.item("datasets",c.dataset)
     if kind=="dpo":
         if len(set(c.preferences))<3: raise ValueError("Choose at least three distinct preference pairs")
         for k in c.preferences: store.item("preferences",k)
-    if kind!="evaluate" and c.mode=="benchmark": raise ValueError("Benchmark mode runs through Evaluations")
+    if kind not in ["evaluate","study"] and c.mode=="benchmark": raise ValueError("Benchmark mode runs through Evaluations")
     return {"id":app.state.queue.submit(kind,c.model_dump())}
 
 @app.get("/api/runs/{key}")
