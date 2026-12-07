@@ -1,0 +1,13 @@
+{
+  "name": "inside-the-model",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/components.test.js && playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.65.2",
+    "prettier": "3.10.2"
+  }
+}
