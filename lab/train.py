@@ -53,12 +53,20 @@ def sft_loss(model, examples):
     return -probs.sum() / counts.sum()
 
 
+def preference_margin(model, chosen, rejected):
+    # Identical packing for reference and policy also fixes the BF16 kernel shapes.
+    log_probs, _ = logps(model, [chosen, rejected])
+    return log_probs[0] - log_probs[1]
+
+
 def dpo_loss(model, rows, beta):
-    chosen, _ = logps(model, [r[0] for r in rows])
-    rejected, _ = logps(model, [r[1] for r in rows])
-    return mx.logaddexp(
-        0, -beta * (chosen - rejected - mx.array([r[2] for r in rows]))
-    ).mean()
+    improvements = mx.stack(
+        [
+            preference_margin(model, chosen, rejected) - reference
+            for chosen, rejected, reference in rows
+        ]
+    )
+    return mx.logaddexp(0, -beta * improvements).mean()
 
 
 def pref_data(model, tok, keys, seed):
@@ -84,8 +92,8 @@ def pref_data(model, tok, keys, seed):
             )
             for k in ["chosen", "rejected"]
         ]
-        lp, _ = logps(model, [chosen, rejected])
-        rows.append((chosen, rejected, float(lp[0] - lp[1])))
+        margin = float(preference_margin(model, chosen, rejected))
+        rows.append((chosen, rejected, margin))
     random.Random(seed).shuffle(rows)
     n = max(1, len(rows) // 6)
     return rows[2 * n :], rows[:n], rows[n : 2 * n]

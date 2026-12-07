@@ -1,0 +1,17 @@
+{
+  "schema": "agentvision.evidence/1",
+  "run_id": "20261207T140249Z-4b5870a-run",
+  "slice": "",
+  "requirements": [],
+  "command": "./scripts/test.sh",
+  "exit_code": 1,
+  "result": "fail",
+  "commit": "4b5870af3ffa1e9d512f782d9b9df96712ccddfe",
+  "branch": "main",
+  "tree_clean": true,
+  "started_at": "2026-12-07T14:02:49Z",
+  "finished_at": "2026-12-07T14:03:01Z",
+  "duration_s": 12,
+  "cwd": "",
+  "output_tail": "......F...                                                               [100%]\n=================================== FAILURES ===================================\n________________________________ test_training _________________________________\n\n    @pytest.mark.models\n    def test_training():\n        seed_examples()\n        d = store.items(\"datasets\")[0]\n        c = Settings(\n            dataset=d[\"id\"], steps=2, every=1, batch=1, rank=2, layers=1, max_tokens=4\n        )\n        original = hashfile(\"base\")\n        events = []\n        r = train(\"training\", c, \"sft\", lambda **e: events.append(e))\n        assert r[\"distance\"] > 0 and len(r[\"checkpoints\"]) == 2\n        import mlx.core as mx\n    \n        saved = mx.load(str(store.ROOT / \"adapters/training/000002/adapters.safetensors\"))\n        assert all(k.endswith((\"lora_a\", \"lora_b\")) for k in saved)\n        assert sum(v.size for v in saved.values()) == r[\"trainable\"]\n        assert any(e.get(\"grad_norm\", 0) > 0 for e in events)\n        assert any(\"loss\" in e and \"validation_loss\" in e for e in events)\n        assert compare_one(r[\"final\"], c, noop)[\"output_tokens\"] > 0\n        pairs = []\n        for i, (q, a, b) in enumerate(\n            [\n                (\"Describe a fern.\", \"A leafy plant.\", \"A mineral.\"),\n                (\"Name a string instrument.\", \"Violin.\", \"Drum.\"),\n                (\"Where do bees store honey?\", \"In wax cells.\", \"In roots.\"),\n            ]\n        ):\n            store.save_item(\n                \"preferences\",\n                str(i),\n                dict(prompt=q, chosen=a, rejected=b, source=\"authored test fixture\"),\n            )\n            pairs.append(str(i))\n        dpo_events = []\n        dpo = train(\n            \"preference\",\n            c.model_copy(update=dict(steps=1, preferences=pairs, parent=r[\"final\"])),\n            \"dpo\",\n            lambda **e: dpo_events.append(e),\n        )\n        assert (\n            dpo[\"method\"] == \"dpo\"\n            and dpo[\"parent\"][\"id\"] == r[\"final\"]\n            and dpo[\"distance\"] > 0\n        )\n>       assert next(\n            e[\"validation_loss\"] for e in dpo_events if e.get(\"step\") == 0\n        ) == pytest.approx(np.log(2), abs=1e-5)\nE       assert 0.6853945255279541 == 0.6931471805599453 ± 1.0e-05\nE         \nE         comparison failed\nE         Obtained: 0.6853945255279541\nE         Expected: 0.6931471805599453 ± 1.0e-05\n\ntests/test_lab.py:206: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_lab.py::test_training - assert 0.6853945255279541 == 0.6931...\n1 failed, 9 passed in 11.08s"
+}
